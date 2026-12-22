@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{margin:0}</style>
+<title>Suryansh Upadhyay portfolio</title>
+<meta name="claude:search" content="The portfolio website of Suryansh Upadhyay, level artist and world builder. It shows Unity environment and level design scenes: a night-time manor, an overgrown abandoned city and a wildflower valley. Visitors switch the lighting mood at the top and open screenshots full screen.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<style>
+/* layout: scene hero with lighting switch, then one chapter per world, lead shot large */
+:root{--bg:#0b0e17;--panel:#131826;--fg:#e7e5de;--mute:#9a9fae;--lamp:#e0aa4e;--line:#272d40;
+--head:'Syne',system-ui,sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 var(--body)}
+.wrap{max-width:1180px;margin:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.1rem,6.4vw,4.6rem);font-weight:800}
+h2{font-size:clamp(1.7rem,4vw,2.8rem);font-weight:800}
+p{margin:0;max-width:62ch}
+a{color:var(--fg)}
+:focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
+nav{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-block:18px}
+nav b{font-family:var(--head)}
+nav div{display:flex;flex-wrap:wrap;gap:18px}
+nav a{text-decoration:none;color:var(--mute)}
+nav a:hover{color:var(--lamp)}
+.intro{display:grid;gap:14px;padding-block:32px 28px}
+.intro p{color:var(--mute);font-size:1.1rem}
+.stage{margin:0;aspect-ratio:16/8;background:var(--panel);overflow:hidden}
+.stage img{width:100%;height:100%;object-fit:cover;display:block}
+.moods{display:flex;flex-wrap:wrap;gap:8px;padding-block:14px;align-items:center}
+.moods span{color:var(--mute);margin-right:6px}
+button{font:500 .95rem var(--body);color:var(--fg);background:none;border:1px solid var(--line);padding:7px 18px;cursor:pointer}
+button:hover{border-color:var(--lamp)}
+button[aria-pressed=true]{background:var(--lamp);border-color:var(--lamp);color:var(--bg)}
+section{padding-block:72px 0;display:grid;gap:22px}
+section>header{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:22px}
+section>header p{color:var(--mute)}
+.meta{color:var(--lamp);font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+figure{margin:0;min-width:0}
+.wide{grid-column:1/-1}
+.shot{display:block;width:100%;padding:0;border:0;background:var(--panel);overflow:hidden;cursor:zoom-in}
+.shot img{display:block;width:100%;aspect-ratio:16/7.5;object-fit:cover;transition:transform .5s}
+.shot:hover img{transform:scale(1.03)}
+figcaption{padding-top:8px;color:var(--mute);font-size:.92rem}
+figcaption b{color:var(--fg);font-weight:500;margin-right:8px}
+.about{grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px}
+.about>header{grid-column:1/-1}
+ul{margin:0;padding-left:18px}
+h3{font-size:1.15rem;margin-bottom:10px}
+footer{padding-block:72px 40px;color:var(--mute)}
+dialog{border:0;padding:12px;background:var(--bg);color:var(--fg);width:min(96vw,1600px);max-width:96vw}
+dialog::backdrop{background:rgba(3,4,8,.92)}
+dialog img{display:block;width:100%;max-height:78vh;object-fit:contain}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding-top:10px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.stage{aspect-ratio:4/3}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.shot img{transition:none}}
+.hero{position:relative;min-height:min(82vh,720px);display:flex;align-items:flex-end;overflow:hidden}
+.slides,.slides img{position:absolute;inset:0;width:100%;height:100%}
+.slides img{object-fit:cover;opacity:0;transition:opacity 1.2s}
+.slides img.on{opacity:1}
+.slides::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,14,23,.75),rgba(11,14,23,.2) 70%),linear-gradient(0deg,var(--bg),transparent 55%)}
+.herotext{position:relative;width:100%;display:grid;gap:14px;justify-items:start;padding-block:48px 24px}
+.herotext p{text-shadow:0 1px 8px #000}
+.role{color:var(--lamp);font-weight:500}
+.tag{font-size:1.2rem}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-block;font-weight:500;text-decoration:none;border:1px solid var(--mute);padding:9px 20px;overflow-wrap:anywhere}
+.btn.solid{background:var(--lamp);border-color:var(--lamp);color:var(--bg)}
+.herotext .moods{padding-block:18px 0}
+.stats{list-style:none;padding:20px 0;display:flex;flex-wrap:wrap;gap:12px 56px;border-bottom:1px solid var(--line);color:var(--mute)}
+.stats b{font:800 1.8rem var(--head);color:var(--fg);margin-right:8px}
+.mail{font:600 clamp(1.1rem,3.6vw,2.2rem) var(--head);overflow-wrap:anywhere}
+.lit{filter:brightness(1.8) contrast(.95)}
+</style>
+
+<div class="wrap">
+<nav><b>Suryansh Upadhyay</b><div><a href="#manor">The Manor</a><a href="#city">Reclaimed City</a><a href="#valley">Valley</a><a href="#about">About</a><a href="#contact">Contact</a></div></nav>
+</div>
+<header class="hero">
+<div class="slides"><img class="on" src="img/city-avenue.jpg" alt="Overgrown city avenue"><img src="img/manor-road.jpg" alt="Manor at night"><img src="img/valley.jpg" alt="Wildflower meadow"></div>
+<div class="wrap herotext">
+<p class="role">Level Artist · World Builder</p>
+<h1>Suryansh Upadhyay</h1>
+<p class="tag">I build Unity environments that tell you where you are.</p>
+<div class="cta"><a class="btn solid" href="#manor">See the work</a><a class="btn" href="https://www.artstation.com/suryanshgameart" target="_blank" rel="noopener">ArtStation</a></div>
+<div class="moods" role="group" aria-label="Choose a world"><button aria-pressed="true">Reclaimed City</button><button aria-pressed="false">The Manor</button><button aria-pressed="false">Wildflower Valley</button></div>
+</div>
+</header>
+<div class="wrap">
+<ul class="stats"><li><b>3</b>worlds</li><li><b>9</b>scene shots</li><li><b>Unity</b>engine</li></ul>
+<main>
+<section id="manor">
+<header><h2>The Manor</h2><span class="meta">Horror · Night exterior and interior</span>
+<p>A house you see long before you reach it. Warm porch light pulls the eye through a cold blue night, while the fence and arched gate set the only way in.</p></header>
+<div class="grid">
+<figure class="wide"><button class="shot"><img src="img/manor-road.jpg" alt="Manor seen from the road with pine trees and hills behind"></button><figcaption><b>From the road</b>The full silhouette against the hills.</figcaption></figure>
+<figure><button class="shot"><img src="img/manor-gate.jpg" alt="Dark arched gate framing the manor"></button><figcaption><b>The gate</b>The arch frames the entrance as a threshold.</figcaption></figure>
+<figure><button class="shot"><img src="img/stairwell.jpg" alt="Staircase between rust-red walls leading to a black doorway"></button><figcaption><b>The stairwell</b>Every line leads up into an unlit doorway.</figcaption></figure>
+</div>
+</section>
+
+<section id="city">
+<header><h2>Reclaimed City</h2><span class="meta">Post-apocalyptic · Overcast exterior</span>
+<p>Streets that people left and plants took back. Vines, wrecked vehicles and tall grass tell the story, and a distant industrial skyline gives the player a direction.</p></header>
+<div class="grid">
+<figure class="wide"><button class="shot"><img src="img/city-avenue.jpg" alt="Long overgrown avenue toward factory chimneys"></button><figcaption><b>Main avenue</b>A long sightline to the industrial landmark.</figcaption></figure>
+<figure><button class="shot"><img src="img/city-truck.jpg" alt="Rusted blue pickup and an overturned vehicle"></button><figcaption><b>The wreck</b>Blue paint makes a focal point in a muted street.</figcaption></figure>
+<figure><button class="shot"><img src="img/city-corner.jpg" alt="Street corner with brick buildings and tall grass"></button><figcaption><b>Street corner</b>Brick, glass and growth at three heights.</figcaption></figure>
+<figure><button class="shot"><img src="img/city-pond.jpg" alt="Stone-edged pond with a bare tree and city towers"></button><figcaption><b>The pond</b>A quiet pocket beside the dense blocks.</figcaption></figure>
+<figure><button class="shot"><img src="img/city-plaza.jpg" alt="Cobbled plaza with a wooden tower in the fog"></button><figcaption><b>Fog plaza</b>Open ground, backlit fog and a single tower.</figcaption></figure>
+</div>
+</section>
+
+<section id="valley">
+<header><h2>Wildflower Valley</h2><span class="meta">Nature · Daylight</span>
+<p>The calm counterpoint. Dense foreground flowers, a rocky middle ground and hazy pines build depth from a low camera.</p></header>
+<figure><button class="shot"><img src="img/valley.jpg" alt="Pink and purple wildflowers before rocks and pine forest"></button><figcaption><b>Meadow</b>Layered depth from petals to peaks.</figcaption></figure>
+</section>
+
+<section id="about" class="about">
+<header><h2>About</h2><p>I'm Suryansh, a level artist and world builder. I design environments in Unity, with attention to mood, composition and how a player reads a space.</p></header>
+<div><h3>Layout</h3><p>Paths, gates and landmarks that show the player where to go.</p></div>
+<div><h3>Lighting and mood</h3><p>Night, overcast and daylight scenes, each with its own feeling.</p></div>
+<div><h3>Set dressing</h3><p>Vegetation, wreckage and props that hint at what happened here.</p></div>
+</section>
+<section id="contact">
+<header><h2>Let's build a world</h2><p>Write to me about level art and environment work.</p></header>
+<p class="mail">suryanshupadhyay124@gmail.com</p>
+<div class="cta"><button id="copy">Copy email</button><a class="btn" href="https://www.artstation.com/suryanshgameart" target="_blank" rel="noopener">artstation.com/suryanshgameart</a></div>
+</section>
+</main>
+<footer>© 2026 Suryansh Upadhyay. All screenshots are from my Unity scenes.</footer>
+</div>
+
+<dialog id="box" aria-label="Screenshot viewer">
+<img id="big" src="img/valley.jpg" alt="">
+<div class="bar"><span id="cap"></span><span><button id="bright" aria-pressed="false">Brighten</button> <button id="prev">Previous</button> <button id="next">Next</button> <button id="close">Close</button></span></div>
+</dialog>
+<script>
+const $=id=>document.getElementById(id);
+const slides=[...document.querySelectorAll('.slides img')],tabs=[...document.querySelectorAll('.moods button')];let cur=0,timer;
+function slide(n){cur=n;slides.forEach((x,k)=>x.classList.toggle('on',k===n));tabs.forEach((x,k)=>x.setAttribute('aria-pressed',k===n));}
+tabs.forEach((t,n)=>t.onclick=()=>{clearInterval(timer);slide(n);});
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)timer=setInterval(()=>slide((cur+1)%slides.length),5000);
+$('copy').onclick=()=>{const t=document.querySelector('.mail');
+  const fail=()=>{getSelection().selectAllChildren(t);$('copy').textContent='Selected, now copy';};
+  navigator.clipboard?navigator.clipboard.writeText(t.textContent).then(()=>$('copy').textContent='Copied',fail):fail();};
+$('bright').onclick=()=>{const on=$('big').classList.toggle('lit');$('bright').setAttribute('aria-pressed',on);};
+const shots=[...document.querySelectorAll('.shot')];let i=0;
+function show(n){i=(n+shots.length)%shots.length;const im=shots[i].querySelector('img');
+  $('big').src=im.src;$('big').alt=im.alt;$('cap').textContent=shots[i].parentElement.querySelector('b').textContent;}
+shots.forEach((s,n)=>s.onclick=()=>{show(n);$('box').showModal();});
+$('prev').onclick=()=>show(i-1);$('next').onclick=()=>show(i+1);$('close').onclick=()=>$('box').close();
+$('box').onkeydown=e=>{if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1);};
+</script>
